@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>WATCH DOG OS</title>
+<meta name="claude:search" content="A fake hacker operating system in the browser called WATCH DOG OS: a neon desktop with a city map of hackable nodes (cameras, ATMs, servers, drones), a working typed terminal, a live fictional stock market window with buy and sell, and a dark web chat. Hacker-game inspired look with glitch logo and magenta and cyan neon. Everything is simulated.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#06070f;--ink:#d6f6ff;--cy:#19f0ff;--mg:#ff2e88;--ye:#ffe600;--ok:#3dffa5;--dim:#6f86a8;--ui:"Rajdhani",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 var(--mono);overflow:hidden}
+button{font:inherit;color:inherit}
+#os{height:100%;display:flex;flex-direction:column}
+#st{display:flex;align-items:center;gap:14px;padding:6px 12px;font:600 13px var(--ui);color:var(--dim);background:rgba(6,7,15,.92);border-bottom:1px solid rgba(25,240,255,.25)}
+#st .sp{margin-left:auto}#sc{color:var(--ye)}#tor{color:var(--cy)}
+@media(max-width:600px){#ipw,#net{display:none}}
+.gl{position:relative;display:inline-block;white-space:nowrap;font:700 15px var(--ui);letter-spacing:.14em;color:var(--ink)}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+.gl::before{color:var(--mg);transform:translate(-2px,0);clip-path:inset(0 0 55% 0);animation:g1 2.4s steps(1) infinite}
+.gl::after{color:var(--cy);transform:translate(2px,0);clip-path:inset(55% 0 0 0);animation:g2 2s steps(1) infinite}
+@keyframes g1{0%,88%{clip-path:inset(0 0 55% 0)}90%{clip-path:inset(30% 0 30% 0);transform:translate(-4px,0)}94%{clip-path:inset(60% 0 10% 0)}100%{clip-path:inset(0 0 55% 0)}}
+@keyframes g2{0%,80%{clip-path:inset(55% 0 0 0)}83%{clip-path:inset(10% 0 60% 0);transform:translate(4px,0)}90%{clip-path:inset(40% 0 20% 0)}100%{clip-path:inset(55% 0 0 0)}}
+#desk{flex:1;min-height:0;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 15%,rgba(255,46,136,.18),transparent 45%),radial-gradient(circle at 15% 85%,rgba(25,240,255,.15),transparent 45%),linear-gradient(rgba(25,240,255,.07) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(25,240,255,.07) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+#desk::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;pointer-events:none;background:linear-gradient(transparent,rgba(25,240,255,.09),transparent);animation:sw 6s linear infinite}
+@keyframes sw{to{top:100%}}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px var(--mono);cursor:pointer;z-index:1}
+.node i{position:relative;width:26px;height:26px;display:grid;place-items:center;font-style:normal;color:var(--cy);border:2px solid var(--cy);border-radius:50%;box-shadow:0 0 12px var(--cy)}
+.node i::after{content:"";position:absolute;inset:-2px;border:2px solid var(--cy);border-radius:50%;animation:pl 2s ease-out infinite}
+@keyframes pl{to{transform:scale(2.3);opacity:0}}
+.node span{background:rgba(6,7,15,.75);padding:1px 4px;border-radius:3px}
+.node.own i{color:var(--ye);border-color:var(--ye);box-shadow:0 0 12px var(--ye)}.node.own i::after{border-color:var(--ye)}
+.win{position:absolute;display:none;flex-direction:column;background:rgba(8,10,22,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(25,240,255,.4);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 28px rgba(25,240,255,.12);overflow:hidden}
+.win.on{display:flex}
+#wt{left:8px;right:8px;bottom:8px;height:58%;z-index:3}
+.app{left:8px;right:8px;top:8px;bottom:8px;z-index:4}
+@media(min-width:760px){#wt{top:24px;bottom:24px;left:24px;right:auto;height:auto;width:min(660px,52%)}.app{left:auto;right:24px;top:24px;bottom:24px;width:min(440px,40%)}}
+.tb{display:flex;align-items:center;gap:8px;padding:7px 10px;font:600 13px var(--ui);letter-spacing:.05em;color:var(--ink);background:linear-gradient(90deg,rgba(25,240,255,.16),rgba(255,46,136,.12));border-bottom:1px solid rgba(25,240,255,.3)}
+.tb i{width:8px;height:8px;border-radius:50%;background:var(--mg);box-shadow:0 0 8px var(--mg)}
+.tb .x{margin-left:auto;background:none;border:0;color:var(--dim);font-size:16px;cursor:pointer}
+#out,#cl,#mb{flex:1;min-height:0;overflow-y:auto;padding:8px 10px}
+#out div,#cl div{white-space:pre-wrap;word-break:break-word}
+#mb div{white-space:pre}
+.g{color:var(--ok)}.r{color:var(--mg)}.a,.y{color:var(--ye)}.c{color:var(--cy)}.d{color:var(--dim)}.h{color:#fff}
+#ch,#mf{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-top:1px solid rgba(25,240,255,.2)}
+.bt,#ch button{flex:none;font-size:12px;color:var(--cy);background:rgba(25,240,255,.06);border:1px solid rgba(25,240,255,.35);border-radius:6px;padding:6px 10px;cursor:pointer}
+.pr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid rgba(25,240,255,.2);background:rgba(0,0,0,.25)}
+.pr span{color:var(--mg);flex:none;font-weight:600}
+.pr input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:16px;caret-color:var(--ye)}
+.rw{padding:3px 4px;border-radius:4px;cursor:pointer}.rw.on{background:rgba(255,230,0,.12);outline:1px solid var(--ye)}
+#dock{display:flex;justify-content:center;gap:8px;padding:8px 10px;background:rgba(6,7,15,.94);border-top:1px solid rgba(25,240,255,.25)}
+#dock button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:68px;padding:6px 8px;background:transparent;border:1px solid transparent;border-radius:8px;font:600 11px var(--ui);color:var(--dim);cursor:pointer}
+#dock button b{font:700 16px var(--mono);color:var(--cy)}
+#dock button.act{border-color:var(--cy);color:var(--ink);background:rgba(25,240,255,.08)}
+#boot{position:fixed;inset:0;z-index:99;background:#02030a;display:grid;place-content:center;justify-items:center;gap:16px;transition:opacity .5s}
+#boot .gl{font-size:clamp(28px,9vw,54px)}
+#bb{width:min(260px,60vw);height:3px;background:#12172b}
+#bb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mg),var(--cy));animation:ld 2.2s ease-in-out forwards}
+@keyframes ld{to{width:100%}}
+#bl{font-size:12px;color:var(--dim);height:1.4em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="os">
+  <div id="st"><span class="gl" data-t="WATCH DOG OS">WATCH DOG OS</span><span id="sc"></span><span class="sp"></span><span id="tor"></span><span id="ipw">IP <b id="ipx"></b></span><span id="net"></span><span id="clk"></span></div>
+  <div id="desk">
+    <section class="win on" id="wt"><div class="tb"><i></i>ghost@watchdog — terminal<button class="x" data-x="wt" aria-label="Chiudi">✕</button></div>
+      <div id="out"></div>
+      <div id="ch"><button data-c="help">help</button><button data-c="hack">hack</button><button data-c="scan">scan</button><button data-c="nodes">nodes</button><button data-c="market">market</button><button data-c="news">news</button><button data-c="tor">tor</button><button data-c="chat">chat</button><button data-c="top">top</button><button data-c="^C">^C</button></div>
+      <div class="pr"><span>ghost@wd:~#</span><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Terminale"></div>
+    </section>
+    <section class="win app" id="wm"><div class="tb"><i></i>MARKET · borsa simulata<button class="x" data-x="wm" aria-label="Chiudi">✕</button></div>
+      <div id="mb"></div><div id="mf"><button class="bt" id="mbuy">BUY 10</button><button class="bt" id="msell">SELL 10</button></div></section>
+    <section class="win app" id="wc"><div class="tb"><i></i>DARKNET · #null-room<button class="x" data-x="wc" aria-label="Chiudi">✕</button></div>
+      <div id="cl"></div><div class="pr"><span>ghost&gt;</span><input id="ci" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="scrivi nel canale" aria-label="Chat"></div></section>
+  </div>
+  <nav id="dock"><button data-a="wt"><b>&gt;_</b>Terminale</button><button data-a="wm"><b>$</b>Market</button><button data-a="wc"><b>◈</b>DarkNet</button><button data-a="map"><b>◎</b>Mappa</button></nav>
+</div>
+<div id="boot"><span class="gl" data-t="WATCH DOG OS">WATCH DOG OS</span><div id="bb"><i></i></div><div id="bl">booting…</div></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),out=$("#out"),inp=$("#in");
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[rnd(0,a.length-1)];
+const hx=n=>Array.from({length:n},()=>rnd(0,15).toString(16)).join("");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pd=(s,n)=>String(s).padEnd(n),pl=(s,n)=>String(s).padStart(n);
+const ipr=()=>`${rnd(11,223)}.${rnd(0,255)}.${rnd(0,255)}.${rnd(1,254)}`;
+const onion=()=>Array.from({length:56},()=>"abcdefghijklmnopqrstuvwxyz234567"[rnd(0,31)]).join("")+".onion";
+const box=t=>{const l=t.length+6;return "╔"+"═".repeat(l)+"╗\n║   "+t+"   ║\n╚"+"═".repeat(l)+"╝"};
+const PS="ghost@wd:~#";
+let busy=false,stop=false,job=null,torOn=false,hops=0,cash=10000,hp=0,sel=0,note="";
+const pos={},cb={},hist=[];
+const w=async ms=>{await sleep(ms);if(stop)throw 0};
+const halt=()=>{stop=true;if(job){const j=job;job=null;j()}};
+function p(t="",c=""){const d=document.createElement("div");d.className=c;d.textContent=t;out.appendChild(d);while(out.childElementCount>700)out.firstChild.remove();out.scrollTop=out.scrollHeight;return d}
+async function bar(label,ms){const d=p(""),n=12;for(let i=0;i<=n;i++){d.textContent=`${pd(label,24)}[${"█".repeat(i)}${"░".repeat(n-i)}] ${pl(Math.round(i/n*100),3)}%`;out.scrollTop=out.scrollHeight;await w(ms/n)}d.className="g"}
+async function live(render,ms){const d=p("");const draw=()=>{d.innerHTML=render();out.scrollTop=out.scrollHeight};draw();await new Promise(r=>{const i=setInterval(draw,ms);job=()=>{clearInterval(i);r()}});p("— stream chiuso —","d")}
+
+/* ---------- finestre e dock ---------- */
+const dockSync=()=>document.querySelectorAll("#dock button").forEach(b=>{const a=b.dataset.a;b.classList.toggle("act",a!=="map"&&$("#"+a).classList.contains("on"))});
+const app=(id,on)=>{$("#"+id).classList.toggle("on",on);if(id==="wm")renderM();dockSync()};
+document.querySelectorAll(".x").forEach(b=>b.onclick=()=>app(b.dataset.x,false));
+document.querySelectorAll("#dock button").forEach(b=>b.onclick=()=>{
+  const a=b.dataset.a;
+  if(a==="map"){document.querySelectorAll(".win").forEach(e=>e.classList.remove("on"));dockSync()}
+  else if(a==="wc"&&!$("#wc").classList.contains("on")){app("wt",true);go("chat")}
+  else app(a);
+});
+
+/* ---------- nodi sulla mappa ---------- */
+const N=[["CAM-018","C"],["ATM-07","$"],["SRV-33","S"],["DRN-02","D"],["TFC-91","T"],["BNK-04","B"],["CAM-142","C"]];
+const kind=id=>id.slice(0,3).toLowerCase();
+const LOOT={cam:["Feed live dirottato: 3 persone, 1 gatto sospetto","Telecamera ruotata di 90°. Nessuno se n’è accorto."],atm:["ATM in tilt. Schermo: “sei un genio”","ATM dice: saldo insufficiente… di vibes"],srv:["Root shell aperta. 4.2 GB di log finti scaricati","Backup cifrato trovato: contiene solo meme"],drn:["Drone dirottato: vola in cerchio sopra la piazza","Drone atterrato. Batteria: 3%"],tfc:["Semafori sincronizzati: tutto verde per 20 secondi","Onda verde attivata. Traffico: caos"],bnk:["Firewall bypassato. Caveau digitale aperto","Dentro il caveau: un NFT di una scimmia"]};
+N.forEach(([id,g])=>{const b=document.createElement("button");b.className="node";b.id="n-"+id;b.innerHTML=`<i>${g}</i><span>${id}</span>`;b.onclick=()=>{app("wt",true);go("hack "+id)};$("#desk").prepend(b)});
+const lay=()=>{const d=innerWidth>=760,[x0,x1,y0,y1]=d?[58,94,10,88]:[9,91,8,38];N.forEach(([id],i)=>{const b=$("#n-"+id);b.style.left=x0+((i*.618+.15)%1)*(x1-x0)+"%";b.style.top=y0+((i*1.146+.2)%1)*(y1-y0)+"%"})};
+addEventListener("resize",lay);lay();
+const upd=()=>{$("#sc").textContent=`${document.querySelectorAll(".node.own").length}/${N.length} nodi`};
+
+/* ---------- hacking ---------- */
+async function hack(a){
+  const t=a[0]||pick(N)[0],nd=document.getElementById("n-"+t.toUpperCase()),k=kind(t);
+  p(`[*] Target locked: ${t} (${ipr()})`,"c");
+  p(`[*] Routing via ${rnd(3,7)} proxies — identity masked`,"d");
+  await w(500);
+  for(const s of ["Resolving DNS records","Fingerprinting WAF/CDN","Enumerating subdomains","Port sweep 1-65535","Fuzzing /admin /api","Crafting 0day payload","Bypassing 2FA token","Privilege escalation","Wiping logs & traces"]){
+    await bar(s,rnd(450,1100));
+    if(Math.random()<.2){p("[!] IDS alert — rotating exit node…","a");await w(600);p(`[+] new exit: ${ipr()} [${pick(["NL","IS","SG","CH","RO","PA"])}]`,"g")}
+  }
+  for(let i=0;i<5;i++){p(`0x${hx(6)}  ${Array.from({length:6},()=>hx(2)).join(" ")}`,"d");await w(70)}
+  p(box("ACCESS GRANTED"),"h");
+  if(nd&&LOOT[k]){p(pick(LOOT[k]),"a");nd.classList.add("own");if(k==="bnk"){cash+=1337;p("+$1,337 sul portafoglio demo","g");renderM()}upd()}
+  else["customers_dump.sql  4.2 GB","payroll_2026.xlsx   18 MB","ceo_emails.pst     912 MB","backdoor.so        14 KB"].forEach(f=>p("-rw------- root  "+f,"g"));
+  p("(demo — nessun sistema reale è stato toccato)","d");
+}
+const PORTS=[[22,"ssh","OpenSSH 9.6"],[25,"smtp","Postfix smtpd"],[53,"domain","dnsmasq 2.90"],[80,"http","nginx 1.25.3"],[443,"https","Apache 2.4.58"],[445,"smb","Samba 4.19"],[3306,"mysql","MySQL 8.0.36"],[3389,"rdp","MS Terminal Svc"],[31337,"elite","??? (sospetto)"]];
+async function scan(a){
+  const t=a[0]||ipr();
+  p(`Starting Nmap 7.95 at ${new Date().toISOString().slice(0,16).replace("T"," ")} UTC`,"d");
+  await w(700);p(`Nmap scan report for ${t}`,"c");p(`Host is up (0.0${rnd(10,99)}s latency).`,"d");await w(500);
+  p(`${pd("PORT",9)}${pd("STATE",9)}${pd("SERVICE",9)}VERSION`,"h");
+  for(const [n,s,v] of PORTS){if(Math.random()<.35)continue;await w(260);const f=Math.random()<.2;p(`${pd(n+"/tcp",9)}${pd(f?"filtered":"open",9)}${pd(s,9)}${v}`,f?"a":"g")}
+  await w(500);p(`OS: Linux ${rnd(4,6)}.${rnd(1,19)} (${rnd(88,99)}% match)`,"c");
+  p(`Nmap done: 1 IP address (1 host up) scanned in ${(Math.random()*9+3).toFixed(2)} seconds`,"d");
+}
+async function crack(a){
+  const h=a[0]||hx(32),wl=["letmein","dragon99","qwerty123","hunter2","P@ssw0rd!","iloveyou","trustno1","g0dm0d3"];
+  p(`hashcat 6.2.6 · mode 0 (MD5)\ntarget ${h}`,"c");p("GPU #1: RTX 9090 Ti · 48GB","d");
+  const d=p(""),pw=pick(wl);
+  for(let i=0;i<32;i++){d.textContent=`speed ${rnd(90,140)}.${rnd(0,9)} GH/s · ${Math.min(99,i*3+rnd(0,2))}%\ntrying: ${pick(wl)}${rnd(0,9999)}`;await w(110)}
+  d.className="h";d.textContent=`Status: CRACKED ✔\n${h}:${pw}`;
+}
+
+/* ---------- market ---------- */
+const S=[["NXTR","Nextera Robotics",182.4],["CYBD","Cyberdyne Systems",412.9],["ZR0D","ZeroDay Dynamics",66.2],["OMNI","OmniCorp Global",97.8],["HOOL","Hooli Cloud",301.5],["INIT","Initech Ltd",23.1],["WYLD","Wayland-Yutani",158.7],["BTCX","BitCrush Mining",12.4]];
+const px=S.map(s=>s[2]),hs=S.map(s=>[s[2]]);
+const tick=()=>px.forEach((v,i)=>{px[i]=Math.max(.5,v*(1+(Math.random()-.49)*.02));hs[i].push(px[i]);if(hs[i].length>60)hs[i].shift()});
+for(let k=0;k<45;k++)tick();
+const op=[...px];setInterval(tick,1200);
+const find=t=>S.findIndex(s=>s[0]===String(t||"").toUpperCase());
+const chg=i=>(px[i]/op[i]-1)*100;
+const spark=(i,n)=>{const a=hs[i].slice(-n),lo=Math.min(...a),hi=Math.max(...a);return a.map(v=>"▁▂▃▄▅▆▇█"[Math.min(7,Math.floor((v-lo)/((hi-lo)||1)*8))]).join("")};
+const eqty=()=>Object.keys(pos).reduce((s,t)=>s+px[find(t)]*pos[t],cash);
+function renderM(){
+  if(!$("#wm").classList.contains("on"))return;
+  $("#mb").innerHTML=`<div class="h">${pd("SYM",6)}${pl("PRICE",8)}  ${pl("CHG",8)} TREND</div>`+S.map((s,i)=>{const c=chg(i),u=c>=0;return `<div class="rw${i===sel?" on":""}" data-i="${i}">${pd(s[0],6)}${pl(px[i].toFixed(2),8)}  <span class="${u?"g":"r"}">${pl((u?"+":"")+c.toFixed(2)+"%",8)}</span> ${spark(i,8)}</div>`}).join("")+`<div class="c"> </div><div class="c">${S[sel][0]} · ${S[sel][1]}</div><div>cash $${cash.toFixed(2)}</div><div>equity $${eqty().toFixed(2)}</div><div class="y">${note}</div>`;
+}
+const say=(t,c)=>{note=t;renderM();return p(t,c)};
+function trade(a,sell){
+  const i=find(a[0]),q=parseInt(a[1],10),cmd=sell?"sell":"buy";
+  if(i<0||!(q>0))return say(`uso: ${cmd} <TICKER> <quantità>   es. ${cmd} NXTR 10`,"a");
+  const t=S[i][0],v=px[i]*q,have=pos[t]||0;
+  if(sell){if(have<q)return say(`! ne hai solo ${have} ${t}`,"r");cb[t]-=cb[t]*q/have;pos[t]=have-q;cash+=v}
+  else{if(v>cash)return say(`! fondi insufficienti: servono $${v.toFixed(2)}`,"r");pos[t]=have+q;cb[t]=(cb[t]||0)+v;cash-=v}
+  say(`${sell?"SOLD":"BOUGHT"} ${q} ${t} @ ${px[i].toFixed(2)} = $${v.toFixed(2)}`,sell?"a":"g");
+}
+function portfolio(){
+  const k=Object.keys(pos).filter(t=>pos[t]>0);
+  if(!k.length)return p(`portafoglio vuoto (cash $${cash.toFixed(2)}) — prova: buy NXTR 10`,"a");
+  p(`${pd("SYM",6)}${pl("QTY",6)}${pl("AVG",9)}${pl("LAST",9)}${pl("P/L",10)}`,"h");
+  k.forEach(t=>{const i=find(t),pnl=px[i]*pos[t]-cb[t];p(`${pd(t,6)}${pl(pos[t],6)}${pl((cb[t]/pos[t]).toFixed(2),9)}${pl(px[i].toFixed(2),9)}${pl((pnl>=0?"+":"")+pnl.toFixed(2),10)}`,pnl>=0?"g":"r")});
+  p(`cash $${cash.toFixed(2)} · equity $${eqty().toFixed(2)} (${((eqty()/10000-1)*100).toFixed(2)}%)`,"c");
+}
+function chart(a){
+  const i=find(a[0]);if(i<0)return p("uso: chart <TICKER>   es. chart CYBD","a");
+  const d=hs[i].slice(-30),lo=Math.min(...d),hi=Math.max(...d),H=8;
+  for(let r=H;r>=1;r--)p(pl((lo+(hi-lo)*r/H).toFixed(1),8)+" │"+d.map(v=>((v-lo)/((hi-lo)||1))*H>=r-.5?"█":" ").join(""),"c");
+  p(" ".repeat(9)+"└"+"─".repeat(d.length),"d");p(`${S[i][0]} — ${S[i][1]} · last ${px[i].toFixed(2)}`,"h");
+}
+const NW=[["{T} vola dopo che {C} annuncia un chip quantistico",1],["{T} crolla: raid dei regolatori negli uffici di {C}",-1],["Il CEO di {C} usa “password123” sulla VPN aziendale",-1],["{T} in rally: voci di acquisizione da una società schermo",1],["Memo trapelato: {C} mina cripto con le stampanti dell’ufficio",-1],["{C} presenta un’AI che scrive i propri exploit — analisti rialzisti",1],["{T} sospeso: i bot di trading sono in loop infinito",0]];
+function news(){for(let k=0;k<5;k++){const [t,d]=pick(NW),i=rnd(0,S.length-1);px[i]*=1+d*rnd(1,4)/100;p(`[${new Date(Date.now()-rnd(0,3e6)).toLocaleTimeString()}] ${t.replace("{T}",S[i][0]).replace("{C}",S[i][1])}`,d>0?"g":d<0?"r":"a")}}
+const C=[["BTC",64210],["ETH",3120],["XMR",158],["GHST",.42]];
+function coins(){p(`${pd("COIN",6)}${pl("USD",12)}${pl("24h",9)}`,"h");C.forEach(([n,v])=>{const c=(Math.random()-.45)*8;p(`${pd(n,6)}${pl((v*(1+c/100)).toFixed(v<1?3:2),12)}${pl((c>=0?"+":"")+c.toFixed(2)+"%",9)}`,c>=0?"g":"r")});p(`wallet bc1q${hx(14)}…${hx(6)}  saldo ${(Math.random()*3).toFixed(4)} BTC`,"d")}
+$("#mb").addEventListener("pointerdown",e=>{const r=e.target.closest(".rw");if(r){sel=+r.dataset.i;renderM()}});
+$("#mbuy").onclick=()=>trade([S[sel][0],"10"],false);
+$("#msell").onclick=()=>trade([S[sel][0],"10"],true);
+setInterval(renderM,1200);
+
+/* ---------- dark web (satirico) ---------- */
+const HND=["n0va","ph4nt0m","zer0cool","byteWitch","rootkitty","sn4ke_eyes","0xDEADBEEF","glitch"];
+const MSG=["qualcuno ha visto il nuovo bug del kernel? 0day venerdì","la mia botnet sono 3 tostapane e un frigo","CTF stasera, chi c’è?","ho rootato il mio router. di nuovo. password dimenticata","non cliccate pizza.exe","circuito tor lento oggi, relay sovraccarico","vendo: motivazione (usata). prezzo: 1 caffè","questo exploit kit puzza… sandbox prima","i federali stanno leggendo, ciao","patchate i vostri sistemi, gente."];
+const REP=["lol","ok bro","fidati, è una trap","chi sei tu?","ricevuto","non qui, passa in privato","vero","anche io"];
+const IT=[["Zero-day per un tostapane smart",.021],["Password admin: macchinetta-caffè-3F",.004],["VPN “legit” (0 log, 0 velocità)",.012],["Chiavetta USB trovata al parcheggio",.001],["Rubber ducky certificato e firmato",.0069],["Database trapelato: clienti di FakeCorp",.087]];
+const cm=(h,m,c="")=>{const l=$("#cl"),d=document.createElement("div");d.className=c;d.textContent=`<${h}> ${m}`;l.appendChild(d);while(l.childElementCount>80)l.firstChild.remove();l.scrollTop=l.scrollHeight};
+setInterval(()=>{if($("#wc").classList.contains("on")&&Math.random()<.75)cm(pick(HND),pick(MSG),pick(["","","c","d"]))},1300);
+$("#ci").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const v=e.target.value.trim();e.target.value="";if(!v)return;cm("ghost",v,"y");if(Math.random()<.75)setTimeout(()=>cm(pick(HND),pick(REP)),rnd(600,1400))});
+async function tor(){
+  if(torOn)return p("già connesso: circuito Tor attivo","a");
+  p("[*] Bootstrapping Tor 0.4.8…","d");
+  for(const [n,s] of [[10,"Connecting to directory"],[45,"Loading relay descriptors"],[80,"Building circuit"],[100,"Done"]]){await w(450);p(`Bootstrapped ${n}%: ${s}`,"d")}
+  hops=rnd(3,6);
+  for(let i=1;i<=hops;i++){await w(400);p(`  hop ${i}  ${ipr()}  [${pick(["DE","IS","NL","SE","CH","RO","JP"])}]  ${hx(8)}`,"c")}
+  torOn=true;hdr();p(box("ONION CIRCUIT ESTABLISHED"),"h");p("ora prova: onion · shop · chat","c");
+}
+const ensureTor=async()=>{if(!torOn)await tor()};
+async function onions(){
+  await ensureTor();
+  [["ShadowBazaar","marketplace (parodia)"],["NullForum","forum di hacker"],["LeakVault","archivio dati (fittizio)"],["Whisper","chat anonime"],["DeepLibrary","libri di pubblico dominio"]].forEach(([n,d],i)=>{p(`[${i+1}] ${pd(n,13)}${d}`,"h");p(`    ${onion()}`,"d")});
+}
+async function shop(){
+  await ensureTor();
+  p("═══ ShadowBazaar · escrow ON (satira) ═══","c");
+  IT.forEach(([n,v],i)=>p(`#${i+1} ${n}\n    ${v.toFixed(4)} BTC · ★${(3.5+Math.random()*1.5).toFixed(1)} · ${pick(HND)}`,"g"));
+  p("order <n> per comprare","d");
+}
+async function order(a){
+  await ensureTor();
+  const it=IT[(parseInt(a[0],10)||0)-1];if(!it)return p("uso: order <1-6>","a");
+  p(`[*] Escrow aperto — ${it[1]} BTC bloccati`,"d");await bar("Waiting for seller",1500);await bar("Verifying PGP signature",900);
+  p(pick(["Venditore: “spedito, fidati bro”","Stato pacco: perso nella posta dal 1999","Consegnato: un sasso. bello.","Consegnata una paperella di gomma. Niente rimborsi."]),"a");
+}
+
+/* ---------- sistema ---------- */
+const PR=["kernel_task","sshd","tor","ghost-agent","hashcat","wireshark","nginx","botnetd","zeroday.d"];
+const topc=()=>live(()=>`<span class="h">  PID  CPU%  MEM%  COMMAND</span>\n`+PR.map((n,i)=>`${pl(1000+i*137,5)}  ${pl((Math.random()*(i<3?70:12)).toFixed(1),4)}  ${pl((Math.random()*9).toFixed(1),4)}  ${n}`).join("\n")+`\n<span class="d">Ctrl+C per uscire</span>`,900);
+const FS={"README.txt":"WATCH DOG OS — tutto qui è finto. Divertiti.","notes.txt":"TODO:\n - hackerare il pianeta\n - comprare un tostapane\n - ricordare la password del wifi di casa (è sempre “admin”)","targets.db":"SQLite · 1337 righe\nCAM-018 | root | pending\nSRV-33 | admin | owned\nBNK-04 | ??? | il caveau dice no","wallet.dat":"<encrypted> 0x"+hx(64),"mission.log":"[00:13] infiltrazione completata\n[00:14] gatto sulla tastiera, riavvio\n[00:15] missione riuscita (credo)"};
+const HELP=[["hack [id]","intrusione (tocca un nodo!)"],["nodes","nodi in range sulla mappa"],["scan [host]","port scan stile nmap"],["crack [hash]","cracking di una password"],["market","apre la borsa live"],["buy T N","compra N azioni di T"],["sell T N","vendi azioni"],["portfolio","il tuo portafoglio ($10k demo)"],["chart T","grafico ASCII di un titolo"],["news","notizie che muovono il mercato"],["crypto","prezzi cripto e wallet"],["tor","entra nella rete onion"],["onion · shop","siti .onion e mercato nero"],["order N","ordina dallo shop"],["chat","apre la chat DarkNet"],["top","processi live"],["ip · whoami","rete e utente"],["ls · cat F","file system finto"],["clear","pulisci lo schermo"]];
+const CMD={
+  help:()=>HELP.forEach(([c,d])=>p(`${pd(c,13)}${d}`,"c")),
+  hack,scan,crack,
+  nodes:()=>N.forEach(([id])=>{const o=$("#n-"+id).classList.contains("own");p(`${pd(id,9)}${o?"[compromesso]":"[in range]"}`,o?"a":"c")}),
+  market:()=>{app("wm",true);p("Market aperto: tocca un titolo e usa BUY/SELL, oppure scrivi buy/sell.","d")},
+  buy:a=>trade(a,false),sell:a=>trade(a,true),portfolio,chart,news,crypto:coins,
+  tor,onion:onions,shop,order,
+  chat:async()=>{await ensureTor();app("wc",true);p("DarkNet aperta.","d")},
+  top:topc,
+  whoami:()=>p("ghost  uid=0(root) gid=0(root) groups=0(root),1337(elite)","g"),
+  ip:()=>{p(`eth0  inet ${ipr()}  (spoofed)`,"g");p(`tun0  inet 10.8.0.${rnd(2,250)}  chain: ${torOn?"TOR+":""}WG→OVPN→SOCKS5`,"c");p(`MAC   ${Array.from({length:6},()=>hx(2)).join(":")}  (randomizzato)`,"d")},
+  ls:()=>p(Object.keys(FS).join("   "),"g"),
+  cat:a=>Object.hasOwn(FS,a[0])?p(FS[a[0]],"g"):p(a[0]?`cat: ${a[0]}: file non trovato`:"uso: cat <file>",a[0]?"r":"a"),
+  clear:()=>{out.textContent=""},
+  sudo:()=>p("bel tentativo. sei già root.","a")
+};
+Object.assign(CMD,{stocks:CMD.market,nmap:CMD.scan,exploit:CMD.hack,darkweb:CMD.tor,pf:CMD.portfolio,ifconfig:CMD.ip,ps:CMD.top});
+
+/* ---------- shell ---------- */
+async function run(line){
+  hist.push(line);hp=hist.length;p(`${PS} ${line}`,"h");
+  const [c,...a]=line.split(/\s+/),k=c.toLowerCase();
+  if(!Object.hasOwn(CMD,k))return p(`ghostsh: ${c}: comando non trovato — prova “help”`,"r");
+  busy=true;stop=false;
+  try{await CMD[k](a)}catch(e){p(e===0?"^C":"! "+e,e===0?"a":"r")}
+  busy=false;
+}
+async function go(line){if(busy){halt();while(busy)await sleep(30)}line=line.trim();if(line)run(line)}
+inp.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){const v=inp.value;inp.value="";go(v)}
+  else if(e.key==="c"&&e.ctrlKey&&!String(getSelection())){e.preventDefault();if(busy)halt();else{p(`${PS} ${inp.value}^C`,"d");inp.value=""}}
+  else if(e.key==="ArrowUp"){e.preventDefault();if(hp>0)inp.value=hist[--hp]||""}
+  else if(e.key==="ArrowDown"){e.preventDefault();hp=Math.min(hp+1,hist.length);inp.value=hist[hp]||""}
+  else if(e.key==="Tab"){e.preventDefault();const v=inp.value.trim();if(v&&!v.includes(" ")){const m=Object.keys(CMD).filter(k=>k.startsWith(v));if(m.length===1)inp.value=m[0]+" ";else if(m.length>1)p(m.join("  "),"d")}}
+});
+document.querySelectorAll("#ch button").forEach(b=>b.addEventListener("click",()=>{const c=b.dataset.c;c==="^C"?halt():go(c)}));
+out.addEventListener("click",()=>{if(!String(getSelection()))inp.focus()});
+
+/* ---------- barra di stato + boot ---------- */
+function hdr(){$("#clk").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("#net").textContent=`↓${rnd(2,950)} ↑${rnd(1,300)} KB/s`;$("#tor").textContent=torOn?`TOR ● ${hops}`:"TOR ○"}
+hdr();upd();dockSync();setInterval(hdr,1000);
+const sip=()=>{$("#ipx").textContent=ipr()};sip();setInterval(sip,7000);
+const BOOT=["WATCH DOG OS 6.6.6 · kernel 7.1-ghost","[ OK ] volume cifrato montato (AES-256-XTS)","[ OK ] identità falsificata · catena VPN armata",`[ OK ] griglia nodi collegata: ${N.length} target in range`,"[WARN] nessuno ti sta guardando. Probabilmente."];
+(async()=>{
+  busy=true;
+  for(const m of ["mounting encrypted volume…","spoofing hardware ids…","linking node grid…","loading exploit modules…"]){$("#bl").textContent=m;await sleep(520)}
+  $("#boot").style.opacity=0;setTimeout(()=>$("#boot").remove(),600);
+  for(const l of BOOT){p(l,l.startsWith("[ OK")?"g":l.startsWith("[WARN")?"a":"d");await sleep(rnd(60,140))}
+  p("");p(box("WATCH DOG OS · root shell"),"h");
+  p("Tocca un nodo sulla mappa per hackerarlo, oppure scrivi “help”. Tutto è simulato: nessuna rete reale viene toccata. Portafoglio demo: $10,000.","d");
+  busy=false;if(!matchMedia("(pointer:coarse)").matches)inp.focus();
+})();
+})();
+</script>
+</body>
+</html>
